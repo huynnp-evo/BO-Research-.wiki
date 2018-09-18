@@ -6,4 +6,37 @@
 * Executor Một tay hướng đạo sinh: nhận mô tả ( truy vấn ) và sử dụng các bản đồ (schema) ở trên để dẫn đường tới đích (tới các data node ) và thu gom dữ liệu luôn, tất nhiên rồi.
 ### 3/ Mô hình hoạt động:
 Client truy vấn đến máy chủ GraphQL bằng các truy vấn với đặc điểm: format của dữ liệu trả về được mô tả trong câu truy vấn và được định nghĩa ở phía client thay vì ở server. Nói đơn giản hơn, đây là truy vấn hướng client, cấu trúc dữ liệu không khô cứng 1 khuôn mẫu từ server (REST API) mà thay đổi theo từng ngữ cảnh sao cho hiệu quả nhất đối với client mà chỉ cần dùng duy nhất 1 endpoint
-# 
+Ví dụ khi cần lấy tên của user với id = 4:
+{
+  user(id: 4) {
+    name
+  }
+}
+
+
+Kết quả (JSON):
+{
+  "user": {
+    "name": "Mark Zuckerberg"
+  }
+}
+GraphQL không phải là một ngôn ngữ truy vấn thực sự, nó chỉ là giao thức giao tiếp giữa client và server, tất cả client(web, mobile) đều có thể giao tiếp với bất kỳ server nào mà sử dụng ngôn ngữ GraphQL. Khái niệm chính về GraphQL bao gồm:
+* Cấu trúc phân tầng (Hierarchical)
+* Hướng sản phẩm (Product‐centric)
+* Định kiểu mạnh (Strong‐typing)
+* Truy vấn hướng client (Client‐specified queries)
+* Nội quan (Introspective)
+### 4/ Tại sao lại là GraphQL
+Các vấn đề với REST:
+Cần phải có 1 HTTP endpoint để thực hiện các thao tác CRUD và custom actions.
+Cần phải có mô tả về dữ liệu (meta data) .
+Cần phải lấy những tài nguyên đã liên kết trong một lần gọi.
+Cần phải có sự tương thích ngược.
+Các câu truy vấn phải tuỳ chỉnh được như lọc, săp xếp, phân trang và lấy những tập dữ liệu theo yêu cầu.
+Giải pháp: GraphQL có thể giải quyết được những vấn đề trên. GraphQL là ngôn ngữ truy vấn tầng ứng dụng tức là client có thể lấy/fetch hoặc thay đổi/mutate(update/delete/insert) chỉ bằng việc mô tả dữ liệu cần sử dụng. 
+### 5/ Có nên áp dụng GraphQL không:
+Bạn nên áp dụng GraphQL nếu bạn có định hướng phát triển nhiều dòng sản phẩm, vì đặc tính của GraphQL là phục vụ client, nên càng nhiều client thì GraphQL càng tỏ rõ ưu điểm.
+### 6/ Thực hành GraphQL:
+Để có cái nhìn đơn giản đầu tiên với GraphQL ta sẽ sử dụng module GraphQL server với apollo-server-express và graphql-tools
+Trước tiên máy bạn phải cài sẵn node js tiếp đó sẽ cài đặt các module sau thông qua npm $ npm install –save apollo-server-express graphql-tools graphql express body-parser
+Ta sẽ tạo file server.js với nội dung sau:
