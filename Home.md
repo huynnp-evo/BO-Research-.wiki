@@ -40,3 +40,134 @@ Bạn nên áp dụng GraphQL nếu bạn có định hướng phát triển nhi
 Để có cái nhìn đơn giản đầu tiên với GraphQL ta sẽ sử dụng module GraphQL server với apollo-server-express và graphql-tools
 Trước tiên máy bạn phải cài sẵn node js tiếp đó sẽ cài đặt các module sau thông qua npm $ npm install –save apollo-server-express graphql-tools graphql express body-parser
 Ta sẽ tạo file server.js với nội dung sau:
+const express = require('express');
+ 
+const bodyParser = require('body-parser');
+ 
+const { graphqlExpress, graphiqlExpress } = require('apollo-server-express');
+ 
+const { makeExecutableSchema } = require('graphql-tools');
+ 
+ 
+ 
+
+// fake data
+
+ 
+
+const laptops = [
+
+ 
+
+  {
+
+ 
+
+    name: "MacBookPro",
+
+ 
+
+    ram: "16GB",
+
+ 
+
+    cpu: "i7 7700HQ",
+ 
+    price:9000000
+ 
+  },
+ 
+  {
+ 
+    name: "Lenovo",
+ 
+    ram: "16GB",
+ 
+    cpu: "i5 7200U",
+ 
+    price:8000000
+ 
+  },
+ 
+  {
+ 
+    name: "HP",
+ 
+    ram: "32GB",
+ 
+    cpu: "i7 7700HQ",
+ 
+    price:5000000
+ 
+  },
+ 
+ 
+ 
+];
+ 
+ 
+ 
+// The GraphQL schema in string form
+ 
+const typeDefs = `
+ 
+  type Query { laptops: [Laptop] }
+ 
+  type Laptop { name: String, cpu: String, ram: String, price: Float,}`;
+ 
+ 
+ 
+// The resolvers
+ 
+const resolvers = {
+ 
+  Query: { laptops: () => laptops },
+ 
+};
+ 
+ 
+ 
+// Put together a schema
+ 
+const schema = makeExecutableSchema({
+ 
+  typeDefs,
+ 
+  resolvers,
+ 
+});
+ 
+ 
+ 
+// Initialize the app
+ 
+const app = express();
+ 
+ 
+ 
+// The GraphQL endpoint
+ 
+app.use('/graphql', bodyParser.json(), graphqlExpress({ schema }));
+
+ 
+
+ 
+
+ 
+
+// GraphiQL, a visual editor for queries
+
+ 
+
+app.use('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
+
+ 
+ 
+ 
+// Start the server
+ 
+app.listen(3000, () => {
+ 
+  console.log('Go to https://localhost:3000/graphiql to run queries!');
+ 
+});
